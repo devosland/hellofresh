@@ -18,7 +18,9 @@ services:
     build: .
     restart: unless-stopped
     ports:
-      - "3001:3001"
+      # NPM reaches the app through the docker0 gateway (172.17.0.1); not published
+      # on the public interfaces (security audit C4, 2026-12-13).
+      - "172.17.0.1:3001:3001"
     env_file: .env
     environment:
       DATABASE_URL: ${DATABASE_URL}

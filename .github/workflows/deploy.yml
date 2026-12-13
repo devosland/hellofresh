@@ -61,7 +61,7 @@ jobs:
             # Wait for app to be healthy
             echo ">> Waiting for app to start..."
             sleep 5
-            if curl -sf http://localhost:3001/ > /dev/null 2>&1; then
+            if curl -sf http://172.17.0.1:3001/ > /dev/null 2>&1; then
               echo ">> Deploy successful — app is responding"
             else
               echo ">> Warning: app not responding yet (may still be starting)"
