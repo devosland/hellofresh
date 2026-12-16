@@ -17,6 +17,10 @@ services:
   app:
     build: .
     restart: unless-stopped
+    # tini as PID 1: `node server/index.js` is PID 1 otherwise and never reaps
+    # its children (a zombie node since the 2026-12-13 deploy, flagged by Lynis
+    # in the homelab security audit).
+    init: true
     ports:
       # NPM reaches the app through the docker0 gateway (172.17.0.1); not published
       # on the public interfaces (security audit C4, 2026-12-13).
